@@ -2,20 +2,6 @@
 
 ### An AI-powered multi-agent research assistant that searches the web, extracts relevant information, generates structured research reports, and evaluates their quality — all through an interactive Streamlit interface.
 
-\<p align="center">
-&#x20; \<strong>🤖 Agentic AI \&nbsp;·\&nbsp; 🔎 Autonomous Research \&nbsp;·\&nbsp; 🧠 Intelligent Analysis \&nbsp;·\&nbsp; 📝 Report Generation\</strong>
-\</p>
-
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11+-blue?logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/LangChain-Agentic_AI-green?logo=chainlink](https://img.shields.io/badge/LangChain-Agentic_AI-green?logo=chainlink)" />
-&#x20; \<img src="[https://img.shields.io/badge/Streamlit-Interactive_UI-red?logo=streamlit](https://img.shields.io/badge/Streamlit-Interactive_UI-red?logo=streamlit)" />
-&#x20; \<img src="[https://img.shields.io/badge/LLM-GPT--4o--mini-purple](https://img.shields.io/badge/LLM-GPT--4o--mini-purple)" />
-&#x20; \<img src="[https://img.shields.io/badge/Search-Tavily-orange](https://img.shields.io/badge/Search-Tavily-orange)" />
-&#x20; \<img src="[https://img.shields.io/badge/License-MIT-yellow](https://img.shields.io/badge/License-MIT-yellow)" />
-\</p>
-
----
 
 ## 🚀 What is ORBIT?
 
