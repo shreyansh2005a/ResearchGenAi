@@ -1,238 +1,115 @@
 # 🌌 ORBIT — Autonomous Research Intelligence
 
-### An AI-powered multi-agent research assistant that searches the web, extracts relevant information, generates structured research reports, and evaluates their quality — all through an interactive Streamlit interface.
+An AI-powered multi-agent research system built with LangChain that autonomously researches topics, gathers information from the web, generates comprehensive reports, and evaluates their quality using specialized AI agents.
 
+## 🌟 Features
 
-## 🚀 What is ORBIT?
+- **Multi-Agent Architecture:** Specialized Search, Reader, Writer, and Critic agents.
+- **Automated Web Research:** Intelligent web search using the Tavily API.
+- **Smart Content Extraction:** Web scraping with multiple content extraction strategies.
+- **AI-Powered Report Generation:** Automatically generates structured research reports.
+- **Quality Evaluation:** Critic agent evaluates reports and provides scores and improvement suggestions.
+- **Interactive Dashboard:** Modern Streamlit interface with agent status cards and research progress tracking.
+- **Live Pipeline Tracking:** Follow the different stages of the research process.
+- **Agent Output Inspection:** Expandable sections to inspect intermediate agent results.
+- **Research Report Viewer:** Read the generated research report directly in the dashboard.
+- **Pipeline Orchestration:** Seamless coordination of multiple agents through LangChain.
 
-**ORBIT (Autonomous Research Intelligence)** is a multi-agent AI research system built using Python, LangChain, and Streamlit.
+---
 
-Traditional research often involves manually searching multiple websites, reading lengthy articles, organizing findings, and writing reports.
-
-ORBIT aims to automate this entire workflow through a coordinated team of specialized AI agents.
-
-Rather than depending on a single LLM response, ORBIT divides research into distinct stages:
-
-- **Search:** Discover relevant information from the web.
-- **Read:** Extract useful content from selected web pages.
-- **Write:** Synthesize findings into a structured research report.
-- **Critique:** Evaluate the generated report and provide quality feedback.
-
-The complete workflow is orchestrated through a custom-built Streamlit interface, allowing users to initiate research and inspect the results from one place.
-
-## ✨ Key Features
-
-### 🤖 Multi-Agent Research Pipeline
-
-- Specialized Search, Reader, Writer, and Critic components.
-- Sequential orchestration of the research process.
-- Separate responsibilities for information retrieval, extraction, generation, and evaluation.
-
-### 🔎 Intelligent Web Research
-
-- Web search powered by Tavily.
-- Retrieval of relevant search results and URLs.
-- Web content extraction using multiple parsing and extraction libraries.
-
-### 🧠 AI-Powered Report Generation
-
-- Context-based report generation.
-- Structured research findings and explanations.
-- LLM-powered synthesis of extracted information.
-
-### 🎯 Automated Quality Evaluation
-
-- Dedicated Critic Chain.
-- Report quality assessment.
-- Feedback and improvement suggestions.
-- Quality scoring as part of the review process.
-
-### 🖥️ ORBIT Interactive Dashboard
-
-- Modern dark-themed SaaS-style interface.
-- Dedicated agent status cards.
-- Visual pipeline progress and execution stages.
-- Research report viewer.
-- Expandable sections for inspecting agent outputs.
-- Report download functionality.
-- Session-state handling to preserve research results.
-- Error handling for pipeline execution.
-
-## 🖥️ The ORBIT Interface
-
-ORBIT provides a centralized dashboard for interacting with the research pipeline.
-
-The interface is designed around the complete research lifecycle, making it easier to follow the execution of individual agents and inspect the final result.
-
-**Dashboard capabilities:**
-
-| Component          | Description                                        |
-| ------------------ | -------------------------------------------------- |
-| Research Input     | Enter the topic you want to investigate.           |
-| Agent Status Cards | Inspect the status of individual research stages.  |
-| Progress Tracking  | Follow pipeline execution through its stages.      |
-| Agent Outputs      | Expand sections to inspect intermediate results.   |
-| Research Viewer    | Read the generated research report.                |
-| Report Download    | Download the generated report.                     |
-| Error Handling     | Display execution errors without silently failing. |
-
-## 🏗️ System Architecture
-
-ORBIT follows a modular, multi-agent architecture.
+## 🏗️ Architecture
 
 ```text
-                   ┌──────────────────────────┐
-                   │       USER INPUT         │
-                   │      Research Topic      │
-                   └────────────┬─────────────┘
-                                │
-                   ┌────────────▼─────────────┐
-                   │       ORBIT UI           │
-                   │       Streamlit          │
-                   │         app.py           │
-                   └────────────┬─────────────┘
-                                │
-                   ┌────────────▼─────────────┐
-                   │    RESEARCH PIPELINE     │
-                   │       pipeline.py        │
-                   └────────────┬─────────────┘
-                                │
-                   ┌────────────▼─────────────┐
-                   │       SEARCH AGENT       │
-                   │     Tavily Web Search    │
-                   └────────────┬─────────────┘
-                                │
-                   ┌────────────▼─────────────┐
-                   │       READER AGENT       │
-                   │   URL Content Extraction │
-                   └────────────┬─────────────┘
-                                │
-                   ┌────────────▼─────────────┐
-                   │       WRITER CHAIN       │
-                   │    Research Generation  │
-                   └────────────┬─────────────┘
-                                │
-                   ┌────────────▼─────────────┐
-                   │       CRITIC CHAIN       │
-                   │    Quality Evaluation   │
-                   └────────────┬─────────────┘
-                                │
-                   ┌────────────▼─────────────┐
-                   │       FINAL REPORT       │
-                   │   Report + Feedback      │
-                   └──────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│                  ORBIT Streamlit UI                  │
+│                 Interactive Dashboard                │
+└──────────────────────┬──────────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────────┐
+│                Research Pipeline                    │
+│              Multi-Agent Orchestration              │
+└──────────────────────┬──────────────────────────────┘
+                       │
+       ┌───────────────┼────────────────┐
+       │               │                │
+   ┌───▼───┐      ┌────▼────┐      ┌────▼────┐
+   │Search │      │ Reader  │      │ Writer │
+   │ Agent │      │ Agent   │      │ Chain  │
+   └───┬───┘      └────┬────┘      └────▲────┘
+       │               │                │
+       └───────────────┼────────────────┘
+                       │
+             ┌─────────▼─────────┐
+             │    Tools Layer    │
+             │                   │
+             │  • web_search     │
+             │  • scrape_url     │
+             │                   │
+             └───────────────────┘
+                       │
+                ┌──────▼──────┐
+                │   Critic    │
+                │    Chain    │
+                └──────┬──────┘
+                       │
+                ┌──────▼──────┐
+                │ Final Report│
+                │ + Evaluation│
+                └─────────────┘
 ```
 
 ### Agent Responsibilities
 
-| Agent / Component | Responsibility                                                    |
-| ----------------- | ----------------------------------------------------------------- |
-| 🔎 Search Agent   | Discovers relevant information and source URLs using Tavily.      |
-| 📖 Reader Agent   | Extracts useful content from relevant web pages.                  |
-| ✍️ Writer Chain   | Generates a structured research report from gathered information. |
-| 🎯 Critic Chain   | Evaluates the report and provides feedback and a quality score.   |
+- **Search Agent:** Discovers relevant information across the web using Tavily.
+- **Reader Agent:** Extracts clean, readable content from relevant URLs.
+- **Writer Chain:** Composes structured and professional research reports.
+- **Critic Chain:** Evaluates reports and provides quality scores and improvement suggestions.
 
-## 🔄 How ORBIT Works
+---
 
-The research pipeline executes the following stages:
+## 🛠️ Technologies Used
 
-**1. Topic Input**
+| Technology           | Purpose                                        |
+| -------------------- | ---------------------------------------------- |
+| **Python**           | Core application development                   |
+| **LangChain**        | Multi-agent orchestration and chain management |
+| **Groq API**         | Fast LLM inference for agents and chains       |
+| **Streamlit**        | Interactive web dashboard                      |
+| **Tavily API**       | Web search and information retrieval           |
+| **BeautifulSoup4**   | HTML parsing and content extraction            |
+| **Trafilatura**      | Web content extraction                         |
+| **Readability-lxml** | Article content extraction                     |
+| **Python-dotenv**    | Environment configuration management           |
+| **Rich**             | Terminal output formatting                     |
 
-The user enters a research topic through the ORBIT dashboard.
+---
 
-**2. Web Search**
-
-The Search Agent uses Tavily to discover relevant web pages and collect search results.
-
-**3. Content Extraction**
-
-The Reader Agent processes relevant URLs and extracts readable information using the available scraping and extraction tools.
-
-**4. Report Generation**
-
-The Writer Chain synthesizes the extracted research material into a comprehensive, structured report.
-
-**5. Quality Evaluation**
-
-The Critic Chain reviews the generated report and provides an evaluation with improvement suggestions.
-
-**6. Final Output**
-
-ORBIT presents the research report and evaluation in the Streamlit interface, with report download support.
-
-## 🛠️ Technology Stack
-
-| Technology         | Purpose                              |
-| ------------------ | ------------------------------------ |
-| Python             | Core application development         |
-| LangChain          | Agent and chain orchestration        |
-| OpenAI GPT-4o-mini | LLM-powered reasoning and generation |
-| Streamlit          | Interactive ORBIT dashboard          |
-| Tavily API         | Web search and information retrieval |
-| BeautifulSoup4     | HTML parsing                         |
-| Trafilatura        | Main article content extraction      |
-| Readability-lxml   | Readable web-page extraction         |
-| Python-dotenv      | Environment variable management      |
-| Rich               | Terminal output formatting           |
-
-## 📁 Project Structure
-
-```text
-ORBIT/
-│
-├── app.py                       # ORBIT Streamlit dashboard
-├── main.py                      # Command-line entry point
-├── requirements.txt             # Project dependencies
-├── README.md                    # Project documentation
-├── LICENSE                      # MIT License
-├── .env                         # API credentials (not committed)
-├── .gitignore                   # Git ignore rules
-│
-├── demo.excalidraw              # System architecture diagram
-│
-└── src/
-    ├── __init__.py
-    │
-    ├── agents/
-    │   ├── __init__.py
-    │   └── agents.py             # Search, Reader, Writer, Critic
-    │
-    ├── tools/
-    │   ├── __init__.py
-    │   └── tools.py              # Web search and scraping tools
-    │
-    └── pipelines/
-        ├── __init__.py
-        └── pipeline.py           # Research pipeline orchestration
-```
-
-## ⚙️ Installation and Setup
-
-### Prerequisites
+## 📋 Prerequisites
 
 - Python 3.11 or higher
-- OpenAI API key
-- Tavily API key
+- Groq API Key
+- Tavily API Key
 - Git
+
+---
+
+## 🚀 Installation
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/yourusername/ORBIT.git
-
 cd ORBIT
 ```
 
-### 2. Create a Virtual Environment
-
-**Using Conda:**
+### 2. Create Environment (Conda)
 
 ```bash
 conda create -n langagent python=3.11 -y
 conda activate langagent
 ```
 
-**Alternatively, using venv:**
+Or with venv:
 
 ```bash
 python -m venv venv
@@ -261,35 +138,104 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```env
-OPENAI_API_KEY=your_openai_api_key
-TAVILY_API_KEY=your_tavily_api_key
+GROQ_API_KEY=your_groq_api_key_here
+TAVILY_API_KEY=your_tavily_api_key_here
 ```
 
-Get your API keys:
+Get your API keys from:
 
-- [OpenAI API Platform](https://platform.openai.com/api-keys)
+- [Groq Console](https://console.groq.com/keys)
 - [Tavily API](https://tavily.com/)
 
 **Security:** Never upload your `.env` file or expose API credentials in your GitHub repository.
 
-## ▶️ Running ORBIT
+---
 
-### Launch the Streamlit Dashboard
+## 💡 Usage
+
+### Run with ORBIT Streamlit Dashboard (Recommended)
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local application:
+Then open:
 
 ```text
 http://localhost:8501
 ```
 
-Enter a research topic and start the research pipeline.
+Enter a research topic and start the research process.
 
-### Run Through the Command Line
+The dashboard allows you to:
+
+- Track the progress of each research agent.
+- Inspect intermediate agent outputs.
+- View the generated research report.
+- Review the Critic Agent's evaluation.
+
+### Run as a Script
 
 ```bash
 python main.py
 ```
+
+Edit the `topic` variable in `main.py` to research different topics.
+
+---
+
+## 📁 Project Structure
+
+```text
+ORBIT/
+│
+├── app.py                      # ORBIT Streamlit dashboard
+├── main.py                     # CLI entry point
+├── requirements.txt            # Python dependencies
+├── README.md                   # Project documentation
+├── LICENSE                     # License file
+├── .gitignore                  # Git ignore rules
+├── demo.excalidraw             # Architecture diagram
+│
+└── src/
+    ├── __init__.py
+    │
+    ├── agents/
+    │   ├── __init__.py
+    │   └── agents.py            # Search, Reader, Writer, Critic agents
+    │
+    ├── tools/
+    │   ├── __init__.py
+    │   └── tools.py             # web_search, scrape_url tools
+    │
+    └── pipelines/
+        ├── __init__.py
+        └── pipeline.py          # Main research orchestration
+```
+
+---
+
+## 🔄 Workflow
+
+1. **User Input:** Enter a research topic through the ORBIT dashboard.
+2. **Search Phase:** Search Agent discovers relevant information using Tavily.
+3. **Reading Phase:** Reader Agent extracts content from relevant URLs.
+4. **Writing Phase:** Writer Chain synthesizes findings into a structured report.
+5. **Review Phase:** Critic Chain evaluates the report and provides feedback and scores.
+6. **Output:** Display the final research report and evaluation in the dashboard.
+
+---
+
+## 📊 Example Output
+
+ORBIT generates research reports containing:
+
+- Comprehensive introduction and background.
+- Key findings with detailed explanations.
+- Organized research analysis.
+- Conclusions and important takeaways.
+- Quality evaluation and scores out of 10.
+
+---
+
+##
