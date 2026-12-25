@@ -2,6 +2,16 @@
 
 An AI-powered multi-agent research system built with LangChain that autonomously researches topics, gathers information from the web, generates comprehensive reports, and evaluates their quality using specialized AI agents.
 
+**🔬 Research Automation • 🤖 Multi-Agent Orchestration • 📝 Intelligent Report Generation**
+
+---
+
+## 🚀 Live Demo
+
+**Try ORBIT:** [https://orbit-personal-ai-research-lab.onrender.com](https://orbit-personal-ai-research-lab.onrender.com)
+
+---
+
 ## 🌟 Features
 
 - **Multi-Agent Architecture:** Specialized Search, Reader, Writer, and Critic agents.
@@ -41,10 +51,8 @@ An AI-powered multi-agent research system built with LangChain that autonomously
                        │
              ┌─────────▼─────────┐
              │    Tools Layer    │
-             │                   │
              │  • web_search     │
              │  • scrape_url     │
-             │                   │
              └───────────────────┘
                        │
                 ┌──────▼──────┐
@@ -151,66 +159,29 @@ Get your API keys from:
 
 ---
 
-## 💡 Usage
-
-### Run with ORBIT Streamlit Dashboard (Recommended)
-
-```bash
-streamlit run app.py
-```
-
-Then open:
-
-```text
-http://localhost:8501
-```
-
-Enter a research topic and start the research process.
-
-The dashboard allows you to:
-
-- Track the progress of each research agent.
-- Inspect intermediate agent outputs.
-- View the generated research report.
-- Review the Critic Agent's evaluation.
-
-### Run as a Script
-
-```bash
-python main.py
-```
-
-Edit the `topic` variable in `main.py` to research different topics.
-
----
-
 ## 📁 Project Structure
 
 ```text
 ORBIT/
 │
-├── app.py                      # ORBIT Streamlit dashboard
-├── main.py                     # CLI entry point
-├── requirements.txt            # Python dependencies
-├── README.md                   # Project documentation
-├── LICENSE                     # License file
-├── .gitignore                  # Git ignore rules
-├── demo.excalidraw             # Architecture diagram
+├── app.py
+├── main.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+├── .gitignore
 │
 └── src/
     ├── __init__.py
-    │
     ├── agents/
     │   ├── __init__.py
-    │   └── agents.py            # Search, Reader, Writer, Critic agents
-    │
+    │   └── agents.py
     ├── tools/
     │   ├── __init__.py
-    │   └── tools.py             # web_search, scrape_url tools
-    │
+    │   └── tools.py
     └── pipelines/
         ├── __init__.py
-        └── pipeline.py          # Main research orchestration
+        └── pipeline.py
 ```
 
 ---
@@ -235,7 +206,3 @@ ORBIT generates research reports containing:
 - Organized research analysis.
 - Conclusions and important takeaways.
 - Quality evaluation and scores out of 10.
-
----
-
-##
